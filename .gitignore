@@ -1,0 +1,8 @@
+.env
+logs/*.log
+database/backups/*.sql
+uploads/lost/*
+uploads/found/*
+!uploads/*/index.html
+uploads/avatars/*
+!uploads/avatars/index.html

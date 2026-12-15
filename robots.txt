@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /account/
+Disallow: /auth/
+Disallow: /api/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /logs/
+Disallow: /pages/contact.php
+Disallow: /pages/report-action.php
+Disallow: /pages/report-edit.php
+Disallow: /pages/match-action.php
