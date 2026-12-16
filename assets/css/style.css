@@ -364,6 +364,18 @@ body.nav-over-hero .site-nav:not(.scrolled) .btn-nav-ghost:hover { background: r
 .btn-toggle-pw:hover { color: var(--blue-600); background: var(--surface); }
 .input-group:focus-within .btn-toggle-pw { border-color: var(--blue-500); }
 .form-control.is-invalid { background-image: none; }
+.form-modern .form-check { padding-left: 1.85em; }
+.form-modern .form-check .form-check-input {
+  width: 1.25em; height: 1.25em; margin-left: -1.85em; margin-top: .15em;
+  border: 2px solid #94a3b8; border-radius: .35em;
+  background-color: var(--surface); cursor: pointer;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.form-modern .form-check .form-check-input:hover { border-color: var(--blue-500); }
+.form-modern .form-check .form-check-input:focus { border-color: var(--blue-500); box-shadow: 0 0 0 4px rgba(59, 130, 246, .18); }
+.form-modern .form-check .form-check-input:checked { background-color: var(--blue-600); border-color: var(--blue-600); }
+.form-modern .form-check .form-check-input.is-invalid:not(:checked) { border-color: #dc3545; background-color: #fff5f5; }
+.form-modern .form-check .form-check-label { cursor: pointer; color: var(--ink); }
 .pw-meter { height: 6px; border-radius: 99px; background: var(--line); margin-top: .5rem; overflow: hidden; }
 .pw-meter span { display: block; height: 100%; width: 0; border-radius: 99px; transition: width .3s var(--ease), background .3s; }
 .pw-meter[data-level="1"] span { width: 25%; background: #ef4444; }
