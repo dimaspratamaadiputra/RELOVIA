@@ -24,10 +24,7 @@ function admin_sidebar_nav(string $active, array $badges, array $user, bool $mob
     ];
     ?>
   <div class="admin-brand">
-    <a class="brand brand-light" href="<?= e(url('admin/index.php')) ?>">
-      <span class="brand-mark"><i class="bi bi-search"></i></span>
-      <span class="brand-text">Find<span>It</span></span>
-    </a>
+    <?= brand_logo_html('admin/index.php', 'brand-light') ?>
     <span class="admin-chip">ADMIN</span>
   </div>
 
@@ -88,14 +85,10 @@ function render_admin_start(string $title, string $active, array $opts = []): vo
         $unver = (int)db()->query("SELECT (SELECT COUNT(*) FROM lost_reports WHERE is_verified = 0 AND status <> 'closed') + (SELECT COUNT(*) FROM found_reports WHERE is_verified = 0 AND status <> 'closed')")->fetchColumn();
     }
     $badges  = ['unverified' => $unver, 'matches' => $ms['pending']];
-    $sub     = $opts['subtitle'] ?? 'Panel kendali administrasi FindIt';
+    $sub     = $opts['subtitle'] ?? ('Panel kendali administrasi ' . APP_NAME);
     $qQuick  = trim((string)($_GET['q'] ?? ''));
 
-    $favicon = "data:image/svg+xml," . rawurlencode(
-        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#2563eb'/>"
-      . "<circle cx='29' cy='29' r='12' fill='none' stroke='#22d3ee' stroke-width='6'/>"
-      . "<path d='M38 38l12 12' stroke='#fff' stroke-width='6' stroke-linecap='round'/></svg>"
-    );
+    $favicon = brand_favicon_uri();
     ?>
 <!DOCTYPE html>
 <html lang="id">

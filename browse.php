@@ -25,12 +25,12 @@ $rows    = fetch_reports($filters, ITEMS_PER_PAGE, ($page - 1) * ITEMS_PER_PAGE)
 $keep = array_filter(['q' => $q, 'type' => $type, 'cat' => $cat, 'loc' => $loc, 'status' => $stat, 'sort' => $sort === 'old' ? 'old' : ''], fn($v) => $v !== '' && $v !== null);
 $chipUrl = fn(array $over) => url('browse.php') . '?' . http_build_query(array_filter(array_merge($keep, $over), fn($v) => $v !== '' && $v !== null));
 
-render_header('Jelajahi Barang', ['active' => 'browse', 'description' => 'Telusuri seluruh laporan barang hilang dan ditemukan di kampus.']);
+render_header('Jelajahi Barang', ['active' => 'browse', 'description' => 'Telusuri seluruh laporan barang hilang dan ditemukan di ' . APP_NAME . ' (' . APP_CAMPUS_NAME . ').']);
 ?>
 <section class="page-hero">
   <div class="container">
     <h1>Jelajahi Barang</h1>
-    <p>Telusuri semua laporan barang hilang dan ditemukan di <?= e(APP_CAMPUS_NAME) ?>.</p>
+    <p>Temukan dan filter seluruh laporan barang hilang maupun temuan di <?= e(APP_CAMPUS_NAME) ?>.</p>
   </div>
 </section>
 

@@ -18,8 +18,8 @@ render_header(APP_TAGLINE, ['active' => 'home', 'over_hero' => true]);
     <div class="row align-items-center g-5">
       <div class="col-lg-7">
         <span class="eyebrow hero-anim"><span class="pulse-dot"></span> Pencocokan cerdas aktif &middot; <?= e(APP_CAMPUS_NAME) ?></span>
-        <h1 class="hero-anim d1">Kehilangan sesuatu di kampus?<br><span class="text-gradient">Kami bantu menemukannya.</span></h1>
-        <p class="lead hero-anim d2">Laporkan barang hilang atau temuan dalam hitungan menit. Sistem kami mencocokkan deskripsi secara otomatis dan mempertemukan barang dengan pemiliknya.</p>
+        <h1 class="hero-anim d1">Barang hilang atau tertinggal?<br><span class="text-gradient">Temukan lagi lewat <?= e(APP_NAME) ?>.</span></h1>
+        <p class="lead hero-anim d2">Laporkan barang hilang maupun temuan dalam hitungan menit. Sistem pencocokan cerdas <?= e(APP_NAME) ?> otomatis menghubungkan ciri barang agar lebih cepat kembali ke pemiliknya.</p>
 
         <form class="search-box js-live-search hero-anim d3" action="<?= e(url('browse.php')) ?>" method="get" role="search" autocomplete="off">
           <label class="field">
@@ -41,11 +41,16 @@ render_header(APP_TAGLINE, ['active' => 'home', 'over_hero' => true]);
             <a href="<?= e(url('browse.php?cat=' . $c['slug'])) ?>"><?= e($c['icon'] . ' ' . $c['name']) ?></a>
           <?php endforeach; ?>
         </div>
+
+        <div class="hero-cta hero-anim d4">
+          <a class="btn btn-glow" href="<?= e(url('pages/report-lost.php')) ?>"><i class="bi bi-megaphone me-2"></i>Lapor Barang Hilang</a>
+          <a class="btn btn-ghost-light" href="<?= e(url('pages/report-found.php')) ?>"><i class="bi bi-box-seam me-2"></i>Lapor Barang Temuan</a>
+        </div>
       </div>
 
       <div class="col-lg-5 d-none d-lg-block hero-anim d3">
         <div class="live-panel">
-          <div class="live-head"><span><i class="bi bi-broadcast me-2"></i>Laporan Terbaru</span><small>Langsung dari database</small></div>
+          <div class="live-head"><span><i class="bi bi-broadcast me-2"></i>Laporan Terbaru</span><small>Pembaruan terkini</small></div>
           <?php if ($spotlight): foreach ($spotlight as $r):
               $img = item_image_url($r); ?>
             <a class="live-item" href="<?= e(url('item.php?type=' . $r['type'] . '&id=' . (int)$r['id'])) ?>">
@@ -70,10 +75,10 @@ render_header(APP_TAGLINE, ['active' => 'home', 'over_hero' => true]);
     <div class="row g-3 g-lg-4">
       <?php
       $cards = [
-          ['bi-search',      $stats['lost'],     'Barang Hilang Dilaporkan'],
+          ['bi-search',      $stats['lost'],     'Laporan Kehilangan'],
           ['bi-box-seam',    $stats['found'],    'Barang Ditemukan'],
-          ['bi-patch-check', $stats['reunited'], 'Berhasil Dipertemukan'],
-          ['bi-people',      $stats['users'],    'Pengguna Terdaftar'],
+          ['bi-patch-check', $stats['reunited'], 'Berhasil Kembali'],
+          ['bi-people',      $stats['users'],    'Anggota Terdaftar'],
       ];
       foreach ($cards as [$icon, $num, $label]): ?>
         <div class="col-6 col-lg-3 reveal">
@@ -94,9 +99,9 @@ render_header(APP_TAGLINE, ['active' => 'home', 'over_hero' => true]);
   <div class="container">
     <div class="section-head d-flex flex-wrap justify-content-between align-items-end gap-3 reveal">
       <div>
-        <div class="section-kicker">Laporan Terbaru</div>
+        <div class="section-kicker">Pantauan Terkini</div>
         <h2 class="section-title">Barang yang sedang dicari &amp; ditemukan</h2>
-        <p class="section-sub mb-0">Data real-time dari laporan civitas kampus. Pilih jenis dan kategori untuk mempersempit tampilan.</p>
+        <p class="section-sub mb-0">Laporan terbaru dari warga kampus. Gunakan filter jenis atau kategori untuk menemukan barang dengan lebih cepat.</p>
       </div>
       <a id="latestMore" class="link-arrow" href="<?= e(url('browse.php')) ?>">Lihat semua barang <i class="bi bi-arrow-right"></i></a>
     </div>
@@ -131,7 +136,7 @@ render_header(APP_TAGLINE, ['active' => 'home', 'over_hero' => true]);
       <div class="empty-state">
         <div class="empty-icon"><i class="bi bi-inbox"></i></div>
         <h3 class="h5 fw-bold">Belum ada laporan</h3>
-        <p class="text-muted mb-4">Database masih kosong. Laporkan barang hilang atau temuan pertama Anda.</p>
+        <p class="text-muted mb-4">Belum ada laporan yang tercatat saat ini. Jadilah yang pertama melaporkan barang hilang atau temuan.</p>
         <div class="d-flex gap-2 justify-content-center flex-wrap">
           <a class="btn btn-glow" href="<?= e(url('pages/report-lost.php')) ?>">Lapor Hilang</a>
           <a class="btn btn-outline-navy" href="<?= e(url('pages/report-found.php')) ?>">Lapor Temuan</a>
@@ -144,16 +149,16 @@ render_header(APP_TAGLINE, ['active' => 'home', 'over_hero' => true]);
 <section class="section section-alt" id="cara-kerja">
   <div class="container">
     <div class="section-head text-center reveal">
-      <div class="section-kicker">Cara Kerja</div>
-      <h2 class="section-title">Tiga langkah, barang kembali</h2>
-      <p class="section-sub mx-auto">Proses sederhana, transparan, dan aman untuk seluruh civitas akademika.</p>
+      <div class="section-kicker">Alur <?= e(APP_NAME) ?></div>
+      <h2 class="section-title">Tiga langkah mudah, barang kembali</h2>
+      <p class="section-sub mx-auto">Proses pelaporan yang cepat, terverifikasi, dan aman bagi pelapor maupun penemu.</p>
     </div>
     <div class="row g-4">
       <?php
       $steps = [
-          ['bi-pencil-square', 'Laporkan',  'Masuk dengan akun Anda, lalu isi deskripsi, lokasi, dan foto barang. Setiap laporan mendapat kode pelacakan dan hanya Anda (dan admin) yang dapat mengelolanya.'],
-          ['bi-cpu',           'Dicocokkan otomatis', 'Sistem membandingkan kemiripan deskripsi laporan hilang dan temuan, lalu menampilkan kandidat terbaik.'],
-          ['bi-shield-check',  'Verifikasi & ambil', 'Admin memverifikasi kepemilikan, lalu barang diserahkan di titik pengambilan resmi kampus.'],
+          ['bi-pencil-square', 'Buat Laporan Singkat',    'Masuk dengan akun Anda, lalu isi nama barang, ciri khusus, lokasi, dan foto. Setiap laporan otomatis mendapat kode pelacakan unik.'],
+          ['bi-cpu',           'Pencocokan Otomatis',     'Mesin pencocok ' . APP_NAME . ' menganalisis kemiripan deskripsi, warna, kategori, lokasi, dan tanggal untuk menemukan kandidat terbaik.'],
+          ['bi-shield-check',  'Verifikasi & Serah Terima','Konfirmasi ciri unik melalui kontak terlindungi atau verifikasi admin, lalu lakukan serah terima di titik aman kampus.'],
       ];
       foreach ($steps as $i => [$icon, $title, $text]): ?>
         <div class="col-md-4 reveal">
@@ -172,8 +177,8 @@ render_header(APP_TAGLINE, ['active' => 'home', 'over_hero' => true]);
 <section class="section pt-0 pb-5 section-alt">
   <div class="container">
     <div class="cta-band reveal">
-      <h2>Menemukan barang milik orang lain?</h2>
-      <p>Satu laporan singkat dari Anda bisa menyelamatkan hari seseorang.</p>
+      <h2>Menemukan barang yang tertinggal di kampus?</h2>
+      <p>Satu laporan singkat dari Anda di <?= e(APP_NAME) ?> sangat berarti untuk mengembalikan barang ke pemilik aslinya.</p>
       <div class="d-flex gap-2 justify-content-center flex-wrap">
         <a class="btn btn-glow btn-lg" href="<?= e(url('pages/report-found.php')) ?>"><i class="bi bi-box-seam me-2"></i>Lapor Barang Temuan</a>
         <a class="btn btn-ghost-light btn-lg" href="<?= e(url('pages/report-lost.php')) ?>"><i class="bi bi-search me-2"></i>Saya Kehilangan</a>

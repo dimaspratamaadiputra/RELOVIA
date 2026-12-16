@@ -26,7 +26,7 @@ if (!$fp) {
     exit(1);
 }
 
-fwrite($fp, "-- FindIt Database Backup\n");
+fwrite($fp, "-- Temuvaro Database Backup\n");
 fwrite($fp, "-- Database: " . DB_NAME . "\n");
 fwrite($fp, "-- Generated: " . date('Y-m-d H:i:s T') . "\n\n");
 fwrite($fp, "SET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS = 0;\n\n");

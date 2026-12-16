@@ -179,3 +179,53 @@ INSERT INTO categories (name, slug, icon) VALUES
  ('Alat Tulis & Buku', 'buku',        '📚'),
  ('Kendaraan & Helm',  'kendaraan',   '🏍️'),
  ('Lainnya',           'lainnya',     '📦');
+
+INSERT INTO lost_reports
+  (tracking_code, user_id, reporter_name, reporter_contact, category_id, title, description, color, brand, location_lost, date_lost, time_lost, image, status, is_verified, created_at)
+VALUES
+  ('L-TMV00001', NULL, 'Nadia Putri',   '6281234567801', 4, 'Kunci Motor Honda Gantungan Kucing',
+   'Kunci motor Honda Beat dengan gantungan boneka kucing warna abu-abu dan ring biru. Terakhir dibawa saat parkir pagi.',
+   'Hitam', 'Honda', 'Parkiran Fakultas Ekonomi', DATE_SUB(CURDATE(), INTERVAL 1 DAY), '09:15:00', NULL, 'open', 1, DATE_SUB(NOW(), INTERVAL 3 HOUR)),
+  ('L-TMV00002', NULL, 'Rizky Pratama', '6281234567802', 2, 'Dompet Kulit Lipat Cokelat',
+   'Dompet kulit lipat warna cokelat tua berisi KTP dan kartu ATM. Bagian sudut kanan sedikit terkelupas.',
+   'Cokelat', 'Eiger', 'Kantin Pusat Lantai 1', DATE_SUB(CURDATE(), INTERVAL 2 DAY), '12:40:00', NULL, 'open', 1, DATE_SUB(NOW(), INTERVAL 9 HOUR)),
+  ('L-TMV00003', NULL, 'Salsa Maharani','6281234567803', 1, 'Earbuds Wireless Putih Casing Bening',
+   'TWS warna putih dalam casing pelindung silikon bening dengan stiker bintang kecil di bagian tutupnya.',
+   'Putih', 'Soundcore', 'Perpustakaan Pusat Ruang Baca Lt. 2', DATE_SUB(CURDATE(), INTERVAL 3 DAY), '15:20:00', NULL, 'open', 1, DATE_SUB(NOW(), INTERVAL 1 DAY)),
+  ('L-TMV00004', NULL, 'Bagas Wijaya',  '6281234567804', 3, 'Kartu Tanda Mahasiswa & Kartu Parkir',
+   'Tempat kartu mika transparan berisi KTM atas nama Bagas Wijaya dan satu kartu akses parkir kampus.',
+   'Biru', NULL, 'Gedung Kuliah Bersama A Lt. 3', DATE_SUB(CURDATE(), INTERVAL 4 DAY), '10:30:00', NULL, 'reunited', 1, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+  ('L-TMV00005', NULL, 'Dina Lestari',  '6281234567805', 5, 'Jaket Hoodie Navy Resleting',
+   'Jaket hoodie biru dongker ukuran M dengan tali putih di bagian kupluk dan bordir kecil di dada kiri.',
+   'Biru Dongker', 'Uniqlo', 'Auditorium Serbaguna', DATE_SUB(CURDATE(), INTERVAL 5 DAY), '17:00:00', NULL, 'open', 0, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+  ('L-TMV00006', NULL, 'Fajar Nugroho', '6281234567806', 8, 'Tumbler Stainless Hitam Doff 600ml',
+   'Botol minum stainless warna hitam doff 600ml, tutup putar dengan pegangan karet dan goresan halus di bagian bawah.',
+   'Hitam', 'Corkcicle', 'Lab Komputer Gedung Teknik', DATE_SUB(CURDATE(), INTERVAL 6 DAY), '14:10:00', NULL, 'open', 1, DATE_SUB(NOW(), INTERVAL 5 DAY));
+
+INSERT INTO found_reports
+  (tracking_code, user_id, reporter_name, reporter_contact, category_id, title, description, color, brand, location_found, date_found, storage_location, image, status, is_verified, created_at)
+VALUES
+  ('F-TMV00001', NULL, 'Andi Saputra',  '6281234567811', 4, 'Kunci Motor Honda dengan Gantungan Kucing',
+   'Ditemukan kunci motor Honda terjatuh di dekat jalur keluar parkiran, terdapat gantungan karakter kucing kecil.',
+   'Hitam', 'Honda', 'Parkiran FE Dekat Kantin', CURDATE(), 'Pos Keamanan Gerbang Utama', NULL, 'open', 1, DATE_SUB(NOW(), INTERVAL 2 HOUR)),
+  ('F-TMV00002', NULL, 'Mega Kartika',  '6281234567812', 2, 'Dompet Lipat Cokelat Tertinggal di Meja',
+   'Ditemukan dompet kulit warna cokelat di meja sudut dekat area kasir kantin. Pemilik dapat menyebutkan isi kartu di dalamnya.',
+   'Cokelat', 'Eiger', 'Kantin Pusat', DATE_SUB(CURDATE(), INTERVAL 1 DAY), 'Pos Satpam Gedung Rektorat', NULL, 'open', 1, DATE_SUB(NOW(), INTERVAL 6 HOUR)),
+  ('F-TMV00003', NULL, 'Hendra Kusuma', '6281234567813', 1, 'Charger Laptop USB-C 65W Hitam',
+   'Adaptor charger laptop USB-C warna hitam dengan kabel terikat velcro abu-abu, tertinggal di stopkontak meja.',
+   'Hitam', 'Anker', 'Ruang Diskusi Perpustakaan Lt. 1', DATE_SUB(CURDATE(), INTERVAL 2 DAY), 'Meja Layanan Perpustakaan', NULL, 'open', 1, DATE_SUB(NOW(), INTERVAL 18 HOUR)),
+  ('F-TMV00004', NULL, 'Putri Ayuning', '6281234567814', 6, 'Buku Catatan Hardcover & Tempat Pensil',
+   'Buku catatan sampul cokelat kraft bersama tempat pensil kanvas abu-abu tertinggal setelah jam kuliah sore.',
+   'Cokelat', NULL, 'Ruang Kelas 204 Gedung Hukum', DATE_SUB(CURDATE(), INTERVAL 3 DAY), 'Sekretariat Dekanat Gedung Hukum', NULL, 'open', 1, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+  ('F-TMV00005', NULL, 'Taufik Hidayat','6281234567815', 7, 'Helm Half Face Putih Kaca Bening',
+   'Helm half face warna putih bersih tertinggal di atas jok motor deretan barat. Sudah diamankan di pos parkir.',
+   'Putih', 'KYT', 'Parkiran Barat Gedung Teknik', DATE_SUB(CURDATE(), INTERVAL 4 DAY), 'Pos Parkir Barat', NULL, 'open', 0, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+  ('F-TMV00006', NULL, 'Rina Amelia',   '6281234567816', 3, 'KTM & Kartu Akses Parkir Kampus',
+   'Ditemukan tempat kartu mika biru berisi KTM dan kartu parkir. Sudah diserahkan kembali kepada pemiliknya.',
+   'Biru', NULL, 'Koridor Gedung Kuliah Bersama A', DATE_SUB(CURDATE(), INTERVAL 4 DAY), 'Pos Keamanan GKB', NULL, 'reunited', 1, DATE_SUB(NOW(), INTERVAL 3 DAY));
+
+INSERT INTO report_matches
+  (lost_report_id, found_report_id, similarity_score, status, score_detail)
+VALUES
+  (1, 1, 91.50, 'pending', '{"title":28,"category":20,"description":17,"location":12.5,"date":14}'),
+  (2, 2, 86.00, 'pending', '{"title":25,"category":20,"description":15,"location":13,"date":13}');

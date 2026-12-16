@@ -393,5 +393,5 @@
     } catch (err) { if (err.message !== 'unauthorized') window.alert('Gagal memperbarui notifikasi.'); }
   }));
 
-  window.FindItNotif = { refresh };
+  window.TemuvaroNotif = { refresh };
 })();

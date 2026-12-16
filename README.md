@@ -1,4 +1,4 @@
-# FindIt - Campus Lost & Found
+# Temuvaro — Pusat Barang Hilang & Temuan Kampus
 Stack: PHP 8+, MySQL/MariaDB, PDO, HTML, CSS, JavaScript, Bootstrap 5.3 (di-host lokal).
 Status: Tahap 1 (database) - 2 (frontend) - 3 (akun & role) - 4 (sistem laporan) - 5 (notifikasi & smart matching) - 6 (admin dashboard & management) - **7 (testing, security audit, optimasi & deployment)** selesai.
 
@@ -31,7 +31,7 @@ campus-lost-found/
 ```
 
 ## Instalasi di XAMPP
-**Instalasi baru:** ekstrak ke `htdocs/campus-lost-found`, import `database/campus_lost_found.sql` (sudah memuat seluruh skema terbaru). Buat admin pertama dengan `php database/create_admin.php`.
+- **Instalasi baru:** letakkan di `htdocs/campus-lost-found` (atau root domain), import `database/campus_lost_found.sql` (sudah memuat skema terbaru beserta data awal contoh Temuvaro sehingga situs langsung siap tampil). Buat admin pertama dengan `php database/create_admin.php`.
 
 **Sudah punya database lama:** cadangkan dulu datanya (file utama menghapus tabel lama saat diimport), lalu import ulang `database/campus_lost_found.sql`.
 

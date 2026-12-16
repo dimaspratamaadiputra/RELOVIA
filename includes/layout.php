@@ -3,12 +3,43 @@ declare(strict_types=1);
 require_once __DIR__ . '/notifications.php';
 require_once __DIR__ . '/matching.php';
 
+function brand_favicon_uri(): string
+{
+    return 'data:image/svg+xml,' . rawurlencode(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
+      . "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
+      . "<stop offset='0%' stop-color='#2563eb'/><stop offset='100%' stop-color='#06b6d4'/>"
+      . "</linearGradient></defs>"
+      . "<rect width='64' height='64' rx='18' fill='url(#g)'/>"
+      . "<circle cx='32' cy='32' r='19' fill='none' stroke='rgba(255,255,255,0.85)' stroke-width='4'/>"
+      . "<path d='M22 23h20M32 23v20' stroke='#fff' stroke-width='5.5' stroke-linecap='round'/>"
+      . "<circle cx='46' cy='18' r='4.5' fill='#67e8f9'/>"
+      . "</svg>"
+    );
+}
+
+function brand_logo_html(string $href = 'index.php', string $extraClass = ''): string
+{
+    $mark = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+          . '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1" opacity=".9"/>'
+          . '<path d="M8.2 8.7h7.6M12 8.7v7.3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>'
+          . '<circle cx="17.5" cy="6.5" r="2" fill="#67e8f9"/>'
+          . '</svg>';
+    $name = APP_NAME === 'Temuvaro'
+        ? 'Temu<span>varo</span>'
+        : e(APP_NAME);
+    return '<a class="' . e(trim('brand ' . $extraClass)) . '" href="' . e(url($href)) . '">'
+         . '<span class="brand-mark">' . $mark . '</span>'
+         . '<span class="brand-text">' . $name . '</span>'
+         . '</a>';
+}
+
 function render_header(string $title, array $opts = []): void
 {
     $user     = auth_user();
     $unread   = $user ? notif_unread_count((int)$user['id']) : 0;
     $active   = $opts['active'] ?? '';
-    $desc     = $opts['description'] ?? (APP_NAME . ' - ' . APP_TAGLINE . '. Laporkan, cari, dan temukan barang hilang di ' . APP_CAMPUS_NAME . '.');
+    $desc     = $opts['description'] ?? (APP_NAME . ' — ' . APP_TAGLINE . '. Laporkan, lacak, dan temukan kembali barang hilang di ' . APP_CAMPUS_NAME . ' dengan pencocokan cerdas.');
     $overHero = !empty($opts['over_hero']);
     $robots   = $opts['robots'] ?? (!empty($opts['noindex']) ? 'noindex, nofollow' : 'index, follow');
     $scheme   = is_https() ? 'https' : 'http';
@@ -22,11 +53,7 @@ function render_header(string $title, array $opts = []): void
         'found'  => ['Lapor Temuan', 'pages/report-found.php'],
         'track'  => ['Lacak Barang', 'pages/track.php'],
     ];
-    $favicon = "data:image/svg+xml," . rawurlencode(
-        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#2563eb'/>"
-      . "<circle cx='29' cy='29' r='12' fill='none' stroke='#22d3ee' stroke-width='6'/>"
-      . "<path d='M38 38l12 12' stroke='#fff' stroke-width='6' stroke-linecap='round'/></svg>"
-    );
+    $favicon = brand_favicon_uri();
     ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -60,10 +87,7 @@ function render_header(string $title, array $opts = []): void
 
 <nav class="navbar navbar-expand-lg fixed-top site-nav">
   <div class="container">
-    <a class="navbar-brand brand" href="<?= e(url('index.php')) ?>">
-      <span class="brand-mark"><i class="bi bi-search"></i></span>
-      <span class="brand-text">Find<span>It</span></span>
-    </a>
+    <?= brand_logo_html('index.php', 'navbar-brand') ?>
     <?php if ($user): ?><div class="d-lg-none ms-auto me-2"><?php render_notif_bell($unread, 'mobile'); ?></div><?php endif; ?>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
             aria-controls="mainNav" aria-expanded="false" aria-label="Buka menu">
@@ -127,12 +151,9 @@ function render_footer(): void
   <div class="container">
     <div class="row g-4 g-lg-5">
       <div class="col-lg-4">
-        <a class="brand brand-light mb-3 d-inline-flex" href="<?= e(url('index.php')) ?>">
-          <span class="brand-mark"><i class="bi bi-search"></i></span>
-          <span class="brand-text">Find<span>It</span></span>
-        </a>
-        <p class="footer-about">Platform barang hilang &amp; ditemukan resmi untuk civitas <?= e(APP_CAMPUS_NAME) ?>.
-          Pencocokan cerdas berbasis kemiripan deskripsi membantu barang kembali ke pemiliknya lebih cepat.</p>
+        <?= brand_logo_html('index.php', 'brand-light mb-3 d-inline-flex') ?>
+        <p class="footer-about"><?= e(APP_NAME) ?> adalah platform pelaporan barang hilang &amp; temuan untuk <?= e(APP_CAMPUS_NAME) ?>.
+          Pencocokan cerdas berbasis kemiripan ciri membantu barang kembali ke pemiliknya lebih cepat dan aman.</p>
       </div>
       <div class="col-6 col-md-4 col-lg-2">
         <h6 class="footer-title">Navigasi</h6>
@@ -161,7 +182,7 @@ function render_footer(): void
     </div>
     <div class="footer-bottom">
       <span>&copy; <?= e($year) ?> <?= e(APP_NAME) ?> &middot; <?= e(APP_CAMPUS_NAME) ?>. Hak cipta dilindungi.</span>
-      <span class="d-none d-md-inline">Dibuat untuk membantu sesama civitas akademika.</span>
+      <span class="d-none d-md-inline">Dibangun untuk kepedulian dan keamanan bersama.</span>
     </div>
   </div>
 </footer>
@@ -301,13 +322,13 @@ function render_auth_start(string $title, string $heading, string $sub): void
   <div class="container">
     <div class="auth-wrap">
       <aside class="auth-side">
-        <span class="eyebrow"><span class="pulse-dot"></span> <?= e(APP_CAMPUS_NAME) ?></span>
-        <h2>Barang hilang? <span class="text-gradient">Temukan kembali.</span></h2>
-        <p>Satu akun untuk melapor, melacak, dan mengelola semua laporan Anda dengan aman.</p>
+        <span class="eyebrow"><span class="pulse-dot"></span> <?= e(APP_NAME) ?> &middot; <?= e(APP_CAMPUS_NAME) ?></span>
+        <h2>Barang tertinggal? <span class="text-gradient">Temukan kembali.</span></h2>
+        <p>Satu akun <?= e(APP_NAME) ?> untuk melapor, memantau progres, dan menerima rekomendasi kecocokan secara real-time.</p>
         <ul class="auth-points">
-          <li><i class="bi bi-lightning-charge"></i>Pencocokan otomatis laporan hilang &amp; temuan</li>
-          <li><i class="bi bi-bell"></i>Pantau status laporan di satu tempat</li>
-          <li><i class="bi bi-shield-check"></i>Data pribadi dilindungi dan diverifikasi admin</li>
+          <li><i class="bi bi-lightning-charge"></i>Pencocokan cerdas laporan hilang &amp; temuan</li>
+          <li><i class="bi bi-bell"></i>Notifikasi instan saat ada kandidat yang mirip</li>
+          <li><i class="bi bi-shield-check"></i>Privasi kontak terjaga &amp; terverifikasi admin</li>
         </ul>
       </aside>
       <div class="auth-card">

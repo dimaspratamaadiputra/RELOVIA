@@ -12,7 +12,7 @@ $error   = '';
 
 if ($rawCode !== '') {
     if (!preg_match('/^[LF]-[A-Z0-9]{4,10}$/', $code)) {
-        $error = 'Format kode pelacakan tidak valid. Contoh: L-DEMO0001 atau F-7K3QX9A2.';
+        $error = 'Format kode pelacakan tidak valid. Contoh: L-TMV00001 atau F-TMV00001.';
     } else {
         $type = str_starts_with($code, 'L-') ? 'lost' : 'found';
         $table = report_table($type);
@@ -41,13 +41,13 @@ if ($rawCode !== '') {
 
 render_header('Lacak Barang', [
     'active' => 'track',
-    'description' => 'Lacak status laporan barang hilang atau temuan menggunakan kode pelacakan FindIt.',
+    'description' => 'Lacak status laporan barang hilang atau temuan menggunakan kode pelacakan ' . APP_NAME . '.',
 ]);
 ?>
 <section class="page-hero">
   <div class="container">
     <h1>Lacak Status Laporan</h1>
-    <p>Masukkan kode pelacakan (contoh: <code>L-DEMO0001</code> atau <code>F-DEMO0001</code>) untuk memantau progres barang.</p>
+    <p>Masukkan kode pelacakan (contoh: <code>L-TMV00001</code> atau <code>F-TMV00001</code>) untuk memantau progres barang di <?= e(APP_NAME) ?>.</p>
   </div>
 </section>
 
@@ -58,7 +58,7 @@ render_header('Lacak Barang', [
         <div class="col-sm">
           <div class="input-icon">
             <i class="bi bi-upc-scan"></i>
-            <input class="form-control text-uppercase" type="text" name="code" value="<?= e($code) ?>" maxlength="12" placeholder="Masukkan kode pelacakan (mis. L-DEMO0001)" aria-label="Kode pelacakan" required>
+            <input class="form-control text-uppercase" type="text" name="code" value="<?= e($code) ?>" maxlength="12" placeholder="Masukkan kode pelacakan (mis. L-TMV00001)" aria-label="Kode pelacakan" required>
           </div>
         </div>
         <div class="col-sm-auto d-grid">

@@ -45,7 +45,7 @@ $autoBase = (function (): string {
 $rawBase = rtrim(env_val('BASE_URL', $autoBase), '/');
 
 define('APP_ENV',     env_val('APP_ENV', 'development'));
-define('APP_NAME',    env_val('APP_NAME', 'FindIt'));
+define('APP_NAME',    env_val('APP_NAME', 'Temuvaro'));
 define('BASE_URL',    $rawBase);
 define('FORCE_HTTPS', filter_var(env_val('FORCE_HTTPS', 'false'), FILTER_VALIDATE_BOOLEAN));
 
@@ -55,11 +55,11 @@ define('DB_USER',    env_val('DB_USER', 'root'));
 define('DB_PASS',    env_val('DB_PASS', ''));
 define('DB_CHARSET', env_val('DB_CHARSET', 'utf8mb4'));
 
-define('APP_TAGLINE',       env_val('APP_TAGLINE', 'Temukan barang hilangmu di kampus'));
-define('APP_CAMPUS_NAME',   env_val('APP_CAMPUS_NAME', 'Universitas Contoh'));
-define('APP_CONTACT_EMAIL', env_val('APP_CONTACT_EMAIL', 'lostfound@kampus.ac.id'));
-define('APP_CONTACT_PHONE', env_val('APP_CONTACT_PHONE', '+62 721 000 0000'));
-define('APP_CONTACT_ADDR',  env_val('APP_CONTACT_ADDR', 'Pos Satpam Gedung Rektorat, Bandar Lampung'));
+define('APP_TAGLINE',       env_val('APP_TAGLINE', 'Pusat Barang Hilang & Temuan Kampus'));
+define('APP_CAMPUS_NAME',   env_val('APP_CAMPUS_NAME', 'Kawasan Kampus Terpadu'));
+define('APP_CONTACT_EMAIL', env_val('APP_CONTACT_EMAIL', 'halo@temuvaro.id'));
+define('APP_CONTACT_PHONE', env_val('APP_CONTACT_PHONE', '+62 811 2340 5678'));
+define('APP_CONTACT_ADDR',  env_val('APP_CONTACT_ADDR', 'Pusat Layanan Terpadu & Pos Keamanan Kampus'));
 define('ITEMS_PER_PAGE',    12);
 
 define('PASSWORD_MIN_LEN',  8);
@@ -90,7 +90,7 @@ define('LOG_PATH',    ROOT_PATH . '/logs');
 define('UPLOAD_MAX_BYTES', 2 * 1024 * 1024);
 define('UPLOAD_ALLOWED_MIME', ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp']);
 
-define('SESSION_NAME',      'findit_session');
+define('SESSION_NAME',      'temuvaro_session');
 define('SESSION_LIFETIME',  7200);
 define('LOGIN_MAX_ATTEMPTS', 5);
 define('LOGIN_LOCK_SECONDS', 300);

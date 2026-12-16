@@ -1,6 +1,6 @@
-# Panduan Deployment & Operasional — FindIt (Campus Lost & Found)
+# Panduan Deployment & Operasional — Temuvaro (Pusat Barang Hilang & Temuan)
 
-Dokumen ini mencakup langkah lengkap menjalankan **FindIt** di **XAMPP lokal** maupun **Hosting cPanel (Production)**, konfigurasi database, domain, SSL/HTTPS, file environment (`.env`), dan backup database.
+Dokumen ini mencakup langkah lengkap menjalankan **Temuvaro** di **XAMPP lokal** maupun **Hosting cPanel (Production)**, konfigurasi database, domain, SSL/HTTPS, file environment (`.env`), dan backup database.
 
 ---
 
@@ -59,7 +59,7 @@ Dokumen ini mencakup langkah lengkap menjalankan **FindIt** di **XAMPP lokal** m
 
 1. Buka **cPanel -> MySQL® Databases** (atau **MySQL Database Wizard**).
 2. **Buat Database**: mis. `u12345_lostfound`.
-3. **Buat User MySQL**: mis. `u12345_findit` dengan password acak kuat (minimal 16 karakter).
+3. **Buat User MySQL**: mis. `u12345_temuvaro` dengan password acak kuat (minimal 16 karakter).
 4. **Add User To Database**: berikan hak **ALL PRIVILEGES** (atau minimal `SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX`).
 5. **Import Skema**:
    - Buka **cPanel -> phpMyAdmin**.
@@ -111,21 +111,21 @@ Aplikasi membaca konfigurasi dari `.env` di root project melalui `config/config.
 2. Sesuaikan nilai untuk production:
    ```env
    APP_ENV=production
-   APP_NAME=FindIt
+   APP_NAME=Temuvaro
    BASE_URL=
    FORCE_HTTPS=true
 
    DB_HOST=localhost
    DB_NAME=u12345_lostfound
-   DB_USER=u12345_findit
+   DB_USER=u12345_temuvaro
    DB_PASS=PasswordDatabaseSuperKuat
    DB_CHARSET=utf8mb4
 
-   APP_TAGLINE="Temukan barang hilangmu di kampus"
-   APP_CAMPUS_NAME="Universitas Anda"
-   APP_CONTACT_EMAIL=lostfound@kampus.ac.id
-   APP_CONTACT_PHONE="+62 811 0000 0000"
-   APP_CONTACT_ADDR="Pos Satpam Gedung Rektorat"
+   APP_TAGLINE="Pusat Barang Hilang & Temuan Kampus"
+   APP_CAMPUS_NAME="Kawasan Kampus Terpadu"
+   APP_CONTACT_EMAIL=halo@temuvaro.id
+   APP_CONTACT_PHONE="+62 811 2340 5678"
+   APP_CONTACT_ADDR="Pusat Layanan Terpadu & Pos Keamanan Kampus"
    ```
 3. Pastikan permission `.env` diset `0640` atau `0600`.
 4. Di lingkungan `APP_ENV=production`, `display_errors` otomatis dimatikan dan seluruh error PHP dicatat ke `logs/php_error.log`.
@@ -147,10 +147,10 @@ Untuk **Cron Job otomatis di cPanel** (contoh: setiap hari pukul 02:00 WIB):
 ### B. Backup via `mysqldump` (Terminal / SSH / XAMPP)
 ```bash
 # XAMPP Windows:
-C:\xampp\mysql\bin\mysqldump.exe -u root campus_lost_found > backup_findit.sql
+C:\xampp\mysql\bin\mysqldump.exe -u root campus_lost_found > backup_temuvaro.sql
 
 # Server Linux / cPanel SSH:
-mysqldump -u u12345_findit -p u12345_lostfound > backup_findit_$(date +%F).sql
+mysqldump -u u12345_temuvaro -p u12345_lostfound > backup_temuvaro_$(date +%F).sql
 ```
 
 ### C. Backup via phpMyAdmin (cPanel)
@@ -160,5 +160,5 @@ mysqldump -u u12345_findit -p u12345_lostfound > backup_findit_$(date +%F).sql
 
 ### D. Restore Database
 ```bash
-mysql -u u12345_findit -p u12345_lostfound < backup_findit.sql
+mysql -u u12345_temuvaro -p u12345_lostfound < backup_temuvaro.sql
 ```
